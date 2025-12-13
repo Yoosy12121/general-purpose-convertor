@@ -2,21 +2,58 @@ from tkinter import*
 
 mainscreen=Tk()
 mainscreen.geometry("500x500")
+
+#dictionary for lengthunits
+lengthunits={"meters":1,  "miles":1609.344,  "Km":1000,  "yards":0.9144}
+
+
 #function to handel length conversion
-def lengthconvert():
+def lengthscreen():
     frame1.pack_forget()
+    frame3.pack()
+
+def lengthconvert():
+    length1=float(inputlength.get())
+    unit1=lengthunitvar1.get()
+    unit2=lengthunitvar2.get()
+    lengthinmeters=length1*lengthunits[unit1]
+    finallength=round(lengthinmeters/lengthunits[unit2],3)
+    outputlength.config(text=str(finallength))
 
 #dictionary for weightunits
 weightunits={"g":1,"kg":1000,"lb":453.59237,"Ton":1000000}
+
+
+
 #function to handel weight conversion
-def weightconvert():
+def weightscreen():
     frame1.pack_forget()
     frame2.pack()
 
 
+
+def weightconvert():
+    weight1=float(inputweight.get())
+    unit1=weightunitvar1.get()
+    unit2=weightunitvar2.get()  
+    weightingrams=weight1*weightunits[unit1] 
+    finalweight=round(weightingrams/weightunits[unit2],3)    
+    print(finalweight)
+    outputweight.config(text=str(finalweight))
+
+
+
 #function to handel currency conversion
-def currencyconvert():
+def currencyscreen():
     frame1.pack_forget()
+
+
+#function to return to firstpage
+
+def returntomain():
+    frame2.pack_forget()
+    frame3.pack_forget()
+    frame1.pack()
 
 
 #firstpage
@@ -26,13 +63,13 @@ frame1.pack(side="top")
 heading=Label(frame1,text="Select a convertor to continue")
 heading.pack(side="top")
 
-length=Button(frame1,text="Length",font=(20),width=30,command=lengthconvert)
+length=Button(frame1,text="Length",font=(20),width=30,command=lengthscreen)
 length.pack(side="top",pady=10)
 
-weight=Button(frame1,text="Weight",font=(20),width=30,command=weightconvert)
+weight=Button(frame1,text="Weight",font=(20),width=30,command=weightscreen)
 weight.pack(side="top",pady=10)
 
-currency=Button(frame1,text="Currency",font=(20),width=30,command=currencyconvert)
+currency=Button(frame1,text="Currency",font=(20),width=30,command=currencyscreen)
 currency.pack(side="top",pady=10)
 
 #weight convertor page
@@ -53,8 +90,9 @@ weightunitvar1.set("g")
 
 weightunit1.config(width=15)
 
-outputweight=Label(frame2,font=(20),text="hi",width=15)
+outputweight=Label(frame2,font=(20),width=15)
 outputweight.grid(row=2,column=0,pady=5)
+
 
 weightunitvar2=StringVar()
 weightunit2=OptionMenu(frame2,weightunitvar2,*weightunits.keys())
@@ -63,13 +101,40 @@ weightunitvar2.set("kg")
 
 weightunit2.config(width=15)
 
-convertweight=Button(frame2,text="Convert",font=(20),width=15)
+convertweight=Button(frame2,text="Convert",font=(20),width=15,command=weightconvert)
 convertweight.grid(row=3,column=0,pady=5,padx=5)
 
-return1=Button(frame2,text="Return to main page",font=(20),width=15)
+
+return1=Button(frame2,text="Return to main page",font=(20),width=15,command=returntomain)
 return1.grid(row=3,column=1,pady=5,padx=5)
 
+#length convertor menu
+frame3=Frame(mainscreen)
 
+title2=Label(frame3,text="Length converter",font=(20))
+title2.grid(row=0,column=0,columnspan=2)
+
+inputlength=Entry(frame3,font=(20),width=15)
+inputlength.grid(row=1,column=0)
+
+lengthunitvar1=StringVar()
+lengthunit1=OptionMenu(frame3,lengthunitvar1,*lengthunits.keys())
+lengthunit1.grid(row=1,column=1,pady=5)
+lengthunitvar1.set("meters")
+
+outputlength=Label(frame3,font=(20),width=15)
+outputlength.grid(row=2,column=0,pady=5)
+
+lengthunitvar2=StringVar()
+lengthunit2=OptionMenu(frame3,lengthunitvar2,*lengthunits.keys())
+lengthunit2.grid(row=2,column=1,pady=5)
+lengthunitvar2.set("meters")
+
+convertlength=Button(frame3,text="Convert",font=(20),width=15,command=lengthconvert)
+convertlength.grid(row=3,column=0,pady=5,padx=5)
+
+return2=Button(frame3,text="Return to main page",font=(20),width=15,command=returntomain)
+return2.grid(row=3,column=1,pady=5,padx=5)
 
 
 
