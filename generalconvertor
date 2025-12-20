@@ -1,149 +1,165 @@
-from tkinter import*
+from tkinter import *
 
-mainscreen=Tk()
+mainscreen = Tk()
 mainscreen.geometry("500x500")
 
-#dictionary for lengthunits
-lengthunits={"meters":1,  "miles":1609.344,  "Km":1000,  "yards":0.9144}
+# dictionary for length units
+lengthunits = {"meters": 1, "miles": 1609.344, "Km": 1000, "yards": 0.9144}
 
-
-#function to handel length conversion
+# function to handle length conversion
 def lengthscreen():
     frame1.pack_forget()
     frame3.pack()
 
 def lengthconvert():
-    length1=float(inputlength.get())
-    unit1=lengthunitvar1.get()
-    unit2=lengthunitvar2.get()
-    lengthinmeters=length1*lengthunits[unit1]
-    finallength=round(lengthinmeters/lengthunits[unit2],3)
+    length1 = float(inputlength.get())
+    unit1 = lengthunitvar1.get()
+    unit2 = lengthunitvar2.get()
+    lengthinmeters = length1 * lengthunits[unit1]
+    finallength = round(lengthinmeters / lengthunits[unit2], 3)
     outputlength.config(text=str(finallength))
 
-#dictionary for weightunits
-weightunits={"g":1,"kg":1000,"lb":453.59237,"Ton":1000000}
+# dictionary for weight units
+weightunits = {"g": 1, "kg": 1000, "lb": 453.59237, "Ton": 1000000}
 
-
-
-#function to handel weight conversion
+# function to handle weight conversion
 def weightscreen():
     frame1.pack_forget()
     frame2.pack()
 
-
-
 def weightconvert():
-    weight1=float(inputweight.get())
-    unit1=weightunitvar1.get()
-    unit2=weightunitvar2.get()  
-    weightingrams=weight1*weightunits[unit1] 
-    finalweight=round(weightingrams/weightunits[unit2],3)    
-    print(finalweight)
+    weight1 = float(inputweight.get())
+    unit1 = weightunitvar1.get()
+    unit2 = weightunitvar2.get()
+    weightingrams = weight1 * weightunits[unit1]
+    finalweight = round(weightingrams / weightunits[unit2], 3)
     outputweight.config(text=str(finalweight))
 
+# dictionary for currency
+currencyunits = {"£": 1, "$": 1.338,"¥":211.065}
 
-
-#function to handel currency conversion
+# function to handle currency conversion
 def currencyscreen():
     frame1.pack_forget()
+    frame4.pack()
 
+def currencyconvert():  
+    currency1 = float(inputcurrency.get())
+    unit1 = currencyunitvar1.get()
+    unit2 = currencyunitvar2.get()
+    currencyinpound = currency1 * currencyunits[unit1]
+    finalcurrency = round(currencyinpound / currencyunits[unit2], 3)
+    outputcurrency.config(text=str(finalcurrency))
 
-#function to return to firstpage
-
+# function to return to first page
 def returntomain():
     frame2.pack_forget()
     frame3.pack_forget()
+    frame4.pack_forget()
     frame1.pack()
 
+# ================= FIRST PAGE =================
 
-#firstpage
-frame1=Frame(mainscreen)
+frame1 = Frame(mainscreen)
 frame1.pack(side="top")
 
-heading=Label(frame1,text="Select a convertor to continue")
+heading = Label(frame1, text="Select a convertor to continue")
 heading.pack(side="top")
 
-length=Button(frame1,text="Length",font=(20),width=30,command=lengthscreen)
-length.pack(side="top",pady=10)
+length = Button(frame1, text="Length", font=(20), width=30, command=lengthscreen)
+length.pack(side="top", pady=10)
 
-weight=Button(frame1,text="Weight",font=(20),width=30,command=weightscreen)
-weight.pack(side="top",pady=10)
+weight = Button(frame1, text="Weight", font=(20), width=30, command=weightscreen)
+weight.pack(side="top", pady=10)
 
-currency=Button(frame1,text="Currency",font=(20),width=30,command=currencyscreen)
-currency.pack(side="top",pady=10)
+currency = Button(frame1, text="Currency", font=(20), width=30, command=currencyscreen)
+currency.pack(side="top", pady=10)
 
-#weight convertor page
-frame2=Frame(mainscreen)
+# ================= WEIGHT CONVERTER =================
 
+frame2 = Frame(mainscreen)
 
-title1=Label(frame2,text="Weight converter",font=(20))
-title1.grid(row=0,column=0,columnspan=2)
+title1 = Label(frame2, text="Weight converter", font=(20))
+title1.grid(row=0, column=0, columnspan=2)
 
-inputweight=Entry(frame2,font=(20),width=15)
-inputweight.grid(row=1,column=0)
+inputweight = Entry(frame2, font=(20), width=15)
+inputweight.grid(row=1, column=0)
 
-
-weightunitvar1=StringVar()
-weightunit1=OptionMenu(frame2,weightunitvar1,*weightunits.keys())
-weightunit1.grid(row=1,column=1,pady=5)
+weightunitvar1 = StringVar()
+weightunit1 = OptionMenu(frame2, weightunitvar1, *weightunits.keys())
+weightunit1.grid(row=1, column=1, pady=5)
 weightunitvar1.set("g")
 
-weightunit1.config(width=15)
+outputweight = Label(frame2, font=(20), width=15)
+outputweight.grid(row=2, column=0, pady=5)
 
-outputweight=Label(frame2,font=(20),width=15)
-outputweight.grid(row=2,column=0,pady=5)
-
-
-weightunitvar2=StringVar()
-weightunit2=OptionMenu(frame2,weightunitvar2,*weightunits.keys())
-weightunit2.grid(row=2,column=1,pady=5)
+weightunitvar2 = StringVar()
+weightunit2 = OptionMenu(frame2, weightunitvar2, *weightunits.keys())
+weightunit2.grid(row=2, column=1, pady=5)
 weightunitvar2.set("kg")
 
-weightunit2.config(width=15)
+convertweight = Button(frame2, text="Convert", font=(20), width=15, command=weightconvert)
+convertweight.grid(row=3, column=0, pady=5, padx=5)
 
-convertweight=Button(frame2,text="Convert",font=(20),width=15,command=weightconvert)
-convertweight.grid(row=3,column=0,pady=5,padx=5)
+return1 = Button(frame2, text="Return to main page", font=(20), width=15, command=returntomain)
+return1.grid(row=3, column=1, pady=5, padx=5)
 
+# ================= LENGTH CONVERTER =================
 
-return1=Button(frame2,text="Return to main page",font=(20),width=15,command=returntomain)
-return1.grid(row=3,column=1,pady=5,padx=5)
+frame3 = Frame(mainscreen)
 
-#length convertor menu
-frame3=Frame(mainscreen)
+title2 = Label(frame3, text="Length converter", font=(20))
+title2.grid(row=0, column=0, columnspan=2)
 
-title2=Label(frame3,text="Length converter",font=(20))
-title2.grid(row=0,column=0,columnspan=2)
+inputlength = Entry(frame3, font=(20), width=15)
+inputlength.grid(row=1, column=0)
 
-inputlength=Entry(frame3,font=(20),width=15)
-inputlength.grid(row=1,column=0)
-
-lengthunitvar1=StringVar()
-lengthunit1=OptionMenu(frame3,lengthunitvar1,*lengthunits.keys())
-lengthunit1.grid(row=1,column=1,pady=5)
+lengthunitvar1 = StringVar()
+lengthunit1 = OptionMenu(frame3, lengthunitvar1, *lengthunits.keys())
+lengthunit1.grid(row=1, column=1, pady=5)
 lengthunitvar1.set("meters")
 
-outputlength=Label(frame3,font=(20),width=15)
-outputlength.grid(row=2,column=0,pady=5)
+outputlength = Label(frame3, font=(20), width=15)
+outputlength.grid(row=2, column=0, pady=5)
 
-lengthunitvar2=StringVar()
-lengthunit2=OptionMenu(frame3,lengthunitvar2,*lengthunits.keys())
-lengthunit2.grid(row=2,column=1,pady=5)
+lengthunitvar2 = StringVar()
+lengthunit2 = OptionMenu(frame3, lengthunitvar2, *lengthunits.keys())
+lengthunit2.grid(row=2, column=1, pady=5)
 lengthunitvar2.set("meters")
 
-convertlength=Button(frame3,text="Convert",font=(20),width=15,command=lengthconvert)
-convertlength.grid(row=3,column=0,pady=5,padx=5)
+convertlength = Button(frame3, text="Convert", font=(20), width=15, command=lengthconvert)
+convertlength.grid(row=3, column=0, pady=5, padx=5)
 
-return2=Button(frame3,text="Return to main page",font=(20),width=15,command=returntomain)
-return2.grid(row=3,column=1,pady=5,padx=5)
+return2 = Button(frame3, text="Return to main page", font=(20), width=15, command=returntomain)
+return2.grid(row=3, column=1, pady=5, padx=5)
 
+# ================= CURRENCY CONVERTER =================
 
+frame4 = Frame(mainscreen)
 
+title3 = Label(frame4, text="Currency converter", font=(20))
+title3.grid(row=0, column=0, columnspan=2)
 
+inputcurrency = Entry(frame4, font=(20), width=15)
+inputcurrency.grid(row=1, column=0)
 
+currencyunitvar1 = StringVar()
+currencyunit1 = OptionMenu(frame4, currencyunitvar1, *currencyunits.keys())
+currencyunit1.grid(row=1, column=1, pady=5)
+currencyunitvar1.set("£")
 
+outputcurrency = Label(frame4, font=(20), width=15)
+outputcurrency.grid(row=2, column=0, pady=5)
 
+currencyunitvar2 = StringVar()
+currencyunit2 = OptionMenu(frame4, currencyunitvar2, *currencyunits.keys())
+currencyunit2.grid(row=2, column=1, pady=5)
+currencyunitvar2.set("$")
 
+convertcurrency = Button(frame4, text="Convert", font=(20), width=15, command=currencyconvert)
+convertcurrency.grid(row=3, column=0, pady=5, padx=5)
 
-
+return3 = Button(frame4, text="Return to main page", font=(20), width=15, command=returntomain)
+return3.grid(row=3, column=1, pady=5, padx=5)
 
 mainscreen.mainloop()
